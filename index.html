@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Thrive-US | Natural Wellness Essentials</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --forest: #2d4a3e;
+    --sage: #7a9b88;
+    --clay: #c8a882;
+    --cream: #faf8f5;
+    --earth: #5c4033;
+    --mint: #b8d4c8;
+    --charcoal: #2a2a2a;
+    --sand: #e8dcc8;
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'Outfit', sans-serif;
+    background: var(--cream);
+    color: var(--charcoal);
+    line-height: 1.6;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: sticky;
+    top: 0;
+    background: rgba(250, 248, 245, 0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(42, 42, 42, 0.06);
+    z-index: 100;
+    padding: 1rem 3rem;
+  }
+
+  .nav-content {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .logo {
+    font-family: 'Instrument Serif', serif;
+    font-size: 1.5rem;
+    font-weight: 400;
+    color: var(--forest);
+    text-decoration: none;
+    letter-spacing: -0.02em;
+  }
+
+  .logo em {
+    font-style: italic;
+    color: var(--sage);
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+    align-items: center;
+  }
+
+  .nav-links a {
+    color: var(--forest);
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 400;
+    transition: color 0.3s;
+    position: relative;
+  }
+
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: var(--sage);
+    transition: width 0.3s;
+  }
+
+  .nav-links a:hover::after {
+    width: 100%;
+  }
+
+  .nav-links a:hover {
+    color: var(--sage);
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    padding: 6rem 3rem 4rem;
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+
+  .hero-content h1 {
+    font-family: 'Instrument Serif', serif;
+    font-size: clamp(3rem, 5vw, 4.5rem);
+    line-height: 1.1;
+    color: var(--forest);
+    margin-bottom: 1.5rem;
+    font-weight: 400;
+  }
+
+  .hero-content h1 em {
+    font-style: italic;
+    color: var(--sage);
+  }
+
+  .hero-content p {
+    font-size: 1.1rem;
+    color: var(--earth);
+    margin-bottom: 2rem;
+    line-height: 1.8;
+    font-weight: 300;
+  }
+
+  .cta-group {
+    display: flex;
+    gap: 1rem;
+  }
+
+  .btn {
+    padding: 0.9rem 1.8rem;
+    border-radius: 2px;
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: all 0.3s;
+    display: inline-block;
+  }
+
+  .btn-primary {
+    background: var(--forest);
+    color: var(--cream);
+    border: 1px solid var(--forest);
+  }
+
+  .btn-primary:hover {
+    background: var(--sage);
+    border-color: var(--sage);
+    transform: translateY(-2px);
+  }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--forest);
+    border: 1px solid var(--forest);
+  }
+
+  .btn-secondary:hover {
+    background: var(--forest);
+    color: var(--cream);
+  }
+
+  .hero-visual {
+    position: relative;
+    aspect-ratio: 4/5;
+    border-radius: 4px;
+    overflow: hidden;
+    background: linear-gradient(135deg, var(--mint) 0%, var(--sage) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .hero-visual::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0L60 30L30 60L0 30z' fill='%23ffffff' fill-opacity='0.05'/%3E%3C/svg%3E");
+    opacity: 0.6;
+  }
+
+  .hero-visual-text {
+    font-family: 'Instrument Serif', serif;
+    font-size: 3rem;
+    color: rgba(255,255,255,0.9);
+    text-align: center;
+    z-index: 1;
+  }
+
+  /* ─── FEATURES ─── */
+  .features {
+    background: var(--sand);
+    padding: 5rem 3rem;
+  }
+
+  .features-grid {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3rem;
+  }
+
+  .feature-card {
+    text-align: center;
+    padding: 2rem;
+  }
+
+  .feature-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: var(--mint);
+    margin: 0 auto 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+  }
+
+  .feature-card h3 {
+    font-family: 'Instrument Serif', serif;
+    font-size: 1.4rem;
+    color: var(--forest);
+    margin-bottom: 0.8rem;
+    font-weight: 400;
+  }
+
+  .feature-card p {
+    color: var(--earth);
+    font-size: 0.95rem;
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  /* ─── PRODUCTS ─── */
+  .products {
+    padding: 6rem 3rem;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 4rem;
+  }
+
+  .section-header h2 {
+    font-family: 'Instrument Serif', serif;
+    font-size: clamp(2.2rem, 4vw, 3rem);
+    color: var(--forest);
+    margin-bottom: 1rem;
+    font-weight: 400;
+  }
+
+  .section-header p {
+    color: var(--earth);
+    font-size: 1.05rem;
+    font-weight: 300;
+  }
+
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+  }
+
+  .product-card {
+    background: #fff;
+    border-radius: 4px;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+    cursor: pointer;
+    text-decoration: none;
+    color: inherit;
+    display: block;
+  }
+
+  .product-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(45, 74, 62, 0.12);
+  }
+
+  .product-image {
+    width: 100%;
+    aspect-ratio: 1;
+    background: var(--mint);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .product-image::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, transparent 40%, rgba(255,255,255,0.15));
+  }
+
+  .product-tag {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: rgba(255,255,255,0.95);
+    padding: 0.4rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--forest);
+    z-index: 1;
+  }
+
+  .product-info {
+    padding: 1.5rem;
+  }
+
+  .product-category {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--sage);
+    margin-bottom: 0.5rem;
+  }
+
+  .product-info h3 {
+    font-size: 1.15rem;
+    color: var(--forest);
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+  }
+
+  .product-info p {
+    font-size: 0.9rem;
+    color: var(--earth);
+    margin-bottom: 1rem;
+    line-height: 1.6;
+    font-weight: 300;
+  }
+
+  .product-price {
+    font-size: 1.2rem;
+    color: var(--forest);
+    font-weight: 600;
+  }
+
+  .product-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1rem;
+    color: var(--sage);
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  .product-link:hover {
+    color: var(--forest);
+  }
+
+  /* ─── COMMUNITY ─── */
+  .community {
+    background: var(--forest);
+    color: var(--cream);
+    padding: 6rem 3rem;
+  }
+
+  .community-content {
+    max-width: 1000px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .community-content h2 {
+    font-family: 'Instrument Serif', serif;
+    font-size: clamp(2.2rem, 4vw, 3rem);
+    margin-bottom: 1.5rem;
+    font-weight: 400;
+  }
+
+  .community-content p {
+    font-size: 1.1rem;
+    margin-bottom: 2.5rem;
+    color: var(--mint);
+    font-weight: 300;
+  }
+
+  .community-links {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  .community-card {
+    background: rgba(184, 212, 200, 0.15);
+    border: 1px solid rgba(184, 212, 200, 0.25);
+    padding: 2rem;
+    border-radius: 4px;
+    flex: 1;
+    min-width: 250px;
+    max-width: 320px;
+    transition: all 0.3s;
+    text-decoration: none;
+    color: var(--cream);
+  }
+
+  .community-card:hover {
+    background: rgba(184, 212, 200, 0.25);
+    transform: translateY(-4px);
+  }
+
+  .community-card h3 {
+    font-family: 'Instrument Serif', serif;
+    font-size: 1.5rem;
+    margin-bottom: 0.8rem;
+    color: var(--clay);
+    font-weight: 400;
+  }
+
+  .community-card p {
+    font-size: 0.95rem;
+    color: var(--mint);
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--charcoal);
+    color: var(--sand);
+    padding: 4rem 3rem 2rem;
+  }
+
+  .footer-content {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 3rem;
+    padding-bottom: 3rem;
+    border-bottom: 1px solid rgba(232, 220, 200, 0.15);
+  }
+
+  .footer-brand h3 {
+    font-family: 'Instrument Serif', serif;
+    font-size: 1.5rem;
+    color: var(--clay);
+    margin-bottom: 1rem;
+    font-weight: 400;
+  }
+
+  .footer-brand p {
+    font-size: 0.9rem;
+    line-height: 1.7;
+    color: var(--sand);
+    font-weight: 300;
+  }
+
+  .footer-col h4 {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--clay);
+    margin-bottom: 1.2rem;
+    font-weight: 500;
+  }
+
+  .footer-col a {
+    display: block;
+    color: var(--sand);
+    text-decoration: none;
+    margin-bottom: 0.7rem;
+    font-size: 0.9rem;
+    transition: color 0.3s;
+    font-weight: 300;
+  }
+
+  .footer-col a:hover {
+    color: var(--clay);
+  }
+
+  .footer-bottom {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding-top: 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.85rem;
+    color: var(--sand);
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { gap: 1.5rem; font-size: 0.85rem; }
+    .hero { grid-template-columns: 1fr; gap: 3rem; padding: 3rem 1.5rem; }
+    .features-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .product-grid { grid-template-columns: 1fr; }
+    .footer-content { grid-template-columns: 1fr; gap: 2rem; }
+    .community-links { flex-direction: column; }
+  }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-content, .hero-visual {
+    animation: fadeIn 0.8s ease-out;
+  }
+
+  .hero-visual {
+    animation-delay: 0.2s;
+    animation-fill-mode: both;
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-content">
+    <a href="index.html" class="logo">Thrive<em>-US</em></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Shop</a></li>
+      <li><a href="blog.html">Blog</a></li>
+      <li><a href="forum.html">Community</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <h1>Live well, <em>naturally</em></h1>
+    <p>Discover curated wellness essentials that nourish your body and respect the planet. From organic supplements to sustainable self-care, we recommend only what we trust.</p>
+    <div class="cta-group">
+      <a href="#products" class="btn btn-primary">Explore Products</a>
+      <a href="about.html" class="btn btn-secondary">Our Mission</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-visual-text">
+      <em>Nature<br/>First</em>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features">
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feature-icon">🌿</div>
+      <h3>Carefully Curated</h3>
+      <p>Every product is personally tested and vetted for quality, sustainability, and genuine health benefits.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🌍</div>
+      <h3>Earth-Conscious</h3>
+      <p>We prioritize brands that use organic ingredients, sustainable packaging, and ethical practices.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">💚</div>
+      <h3>Transparent</h3>
+      <p>Honest reviews, clear ingredient lists, and full disclosure on all affiliate partnerships.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products" id="products">
+  <div class="section-header">
+    <h2>Featured Recommendations</h2>
+    <p>Products we use and love, handpicked for your wellness journey</p>
+  </div>
+  <div class="product-grid">
+    
+    <a href="#" class="product-card">
+      <div class="product-image" style="background: linear-gradient(135deg, #b8d4c8 0%, #7a9b88 100%);">
+        <span class="product-tag">Best Seller</span>
+      </div>
+      <div class="product-info">
+        <div class="product-category">Supplements</div>
+        <h3>Organic Ashwagandha Capsules</h3>
+        <p>Premium adaptogen for stress relief and balanced energy throughout your day.</p>
+        <div class="product-price">$24.99</div>
+        <span class="product-link">View on Amazon →</span>
+      </div>
+    </a>
+
+    <a href="#" class="product-card">
+      <div class="product-image" style="background: linear-gradient(135deg, #e8dcc8 0%, #c8a882 100%);">
+        <span class="product-tag">Editor's Pick</span>
+      </div>
+      <div class="product-info">
+        <div class="product-category">Nutrition</div>
+        <h3>Cold-Pressed Coconut Oil</h3>
+        <p>Versatile superfood for cooking, skincare, and holistic wellness routines.</p>
+        <div class="product-price">$18.50</div>
+        <span class="product-link">View on iHerb →</span>
+      </div>
+    </a>
+
+    <a href="#" class="product-card">
+      <div class="product-image" style="background: linear-gradient(135deg, #7a9b88 0%, #2d4a3e 100%);">
+        <span class="product-tag">New</span>
+      </div>
+      <div class="product-info">
+        <div class="product-category">Self-Care</div>
+        <h3>Bamboo Yoga Mat</h3>
+        <p>Eco-friendly, non-slip surface made from sustainable bamboo fibers.</p>
+        <div class="product-price">$42.00</div>
+        <span class="product-link">View on REI →</span>
+      </div>
+    </a>
+
+    <a href="#" class="product-card">
+      <div class="product-image" style="background: linear-gradient(135deg, #c8a882 0%, #5c4033 100%);">
+      </div>
+      <div class="product-info">
+        <div class="product-category">Wellness</div>
+        <h3>Essential Oil Diffuser</h3>
+        <p>Handcrafted ceramic diffuser for aromatherapy and peaceful living spaces.</p>
+        <div class="product-price">$35.99</div>
+        <span class="product-link">View Product →</span>
+      </div>
+    </a>
+
+    <a href="#" class="product-card">
+      <div class="product-image" style="background: linear-gradient(135deg, #b8d4c8 0%, #c8a882 100%);">
+        <span class="product-tag">Trending</span>
+      </div>
+      <div class="product-info">
+        <div class="product-category">Nutrition</div>
+        <h3>Organic Spirulina Powder</h3>
+        <p>Nutrient-dense superfood packed with protein, vitamins, and antioxidants.</p>
+        <div class="product-price">$28.75</div>
+        <span class="product-link">View on Thrive Market →</span>
+      </div>
+    </a>
+
+    <a href="#" class="product-card">
+      <div class="product-image" style="background: linear-gradient(135deg, #e8dcc8 0%, #7a9b88 100%);">
+      </div>
+      <div class="product-info">
+        <div class="product-category">Home</div>
+        <h3>Natural Beeswax Candles</h3>
+        <p>Hand-poured, toxin-free candles that purify the air while they burn.</p>
+        <div class="product-price">$22.00</div>
+        <span class="product-link">View Product →</span>
+      </div>
+    </a>
+
+  </div>
+</section>
+
+<!-- COMMUNITY -->
+<section class="community">
+  <div class="community-content">
+    <h2>Join the Thrive Community</h2>
+    <p>Connect with like-minded wellness seekers, share your journey, and learn from our experts</p>
+    <div class="community-links">
+      <a href="blog.html" class="community-card">
+        <h3>Read the Blog</h3>
+        <p>Expert insights on nutrition, holistic health, and sustainable living.</p>
+      </a>
+      <a href="forum.html" class="community-card">
+        <h3>Join Discussions</h3>
+        <p>Share experiences and get advice from our active wellness community.</p>
+      </a>
+      <a href="about.html" class="community-card">
+        <h3>Meet the Founder</h3>
+        <p>Learn about the story and mission behind Thrive-US.</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-content">
+    <div class="footer-brand">
+      <h3>Thrive-US</h3>
+      <p>Your trusted guide to natural wellness. We believe in living intentionally, choosing quality over quantity, and honoring the connection between body, mind, and planet.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Shop</h4>
+      <a href="#">Supplements</a>
+      <a href="#">Nutrition</a>
+      <a href="#">Self-Care</a>
+      <a href="#">Home Wellness</a>
+    </div>
+    <div class="footer-col">
+      <h4>Community</h4>
+      <a href="blog.html">Blog</a>
+      <a href="forum.html">Forum</a>
+      <a href="about.html">About Us</a>
+      <a href="#">Contact</a>
+    </div>
+    <div class="footer-col">
+      <h4>Legal</h4>
+      <a href="#">Affiliate Disclosure</a>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Thrive-US. All rights reserved.</span>
+    <span>Designed with care 🌿</span>
+  </div>
+</footer>
+
+</body>
+</html>

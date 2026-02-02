@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>About | Thrive-US</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --forest: #2d4a3e;
+    --sage: #7a9b88;
+    --clay: #c8a882;
+    --cream: #faf8f5;
+    --earth: #5c4033;
+    --mint: #b8d4c8;
+    --charcoal: #2a2a2a;
+    --sand: #e8dcc8;
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'Outfit', sans-serif;
+    background: var(--cream);
+    color: var(--charcoal);
+    line-height: 1.6;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: sticky;
+    top: 0;
+    background: rgba(250, 248, 245, 0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(42, 42, 42, 0.06);
+    z-index: 100;
+    padding: 1rem 3rem;
+  }
+
+  .nav-content {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .logo {
+    font-family: 'Instrument Serif', serif;
+    font-size: 1.5rem;
+    font-weight: 400;
+    color: var(--forest);
+    text-decoration: none;
+    letter-spacing: -0.02em;
+  }
+
+  .logo em {
+    font-style: italic;
+    color: var(--sage);
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+    align-items: center;
+  }
+
+  .nav-links a {
+    color: var(--forest);
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 400;
+    transition: color 0.3s;
+    position: relative;
+  }
+
+  .nav-links a.active::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: var(--sage);
+  }
+
+  .nav-links a:hover {
+    color: var(--sage);
+  }
+
+  /* ─── HERO ─── */
+  .about-hero {
+    padding: 6rem 3rem;
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+
+  .about-hero-image {
+    width: 100%;
+    aspect-ratio: 3/4;
+    border-radius: 4px;
+    background: linear-gradient(135deg, var(--sage) 0%, var(--mint) 100%);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .about-hero-image::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 20h40M20 0v40' stroke='%23ffffff' stroke-width='0.5' fill='none' opacity='0.1'/%3E%3C/svg%3E");
+  }
+
+  .about-hero-content h1 {
+    font-family: 'Instrument Serif', serif;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    line-height: 1.1;
+    color: var(--forest);
+    margin-bottom: 1.5rem;
+    font-weight: 400;
+  }
+
+  .about-hero-content h1 em {
+    font-style: italic;
+    color: var(--sage);
+  }
+
+  .about-hero-content p {
+    font-size: 1.15rem;
+    color: var(--earth);
+    line-height: 1.8;
+    margin-bottom: 1.5rem;
+    font-weight: 300;
+  }
+
+  .author-name {
+    font-family: 'Instrument Serif', serif;
+    font-size: 1.3rem;
+    color: var(--forest);
+    margin-top: 2rem;
+    font-weight: 400;
+  }
+
+  /* ─── STORY SECTION ─── */
+  .story-section {
+    background: #fff;
+    padding: 6rem 3rem;
+  }
+
+  .story-content {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .story-content h2 {
+    font-family: 'Instrument Serif', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    color: var(--forest);
+    margin-bottom: 2rem;
+    font-weight: 400;
+    text-align: center;
+  }
+
+  .story-text {
+    font-size: 1.05rem;
+    line-height: 1.9;
+    color: var(--earth);
+    margin-bottom: 1.8rem;
+    font-weight: 300;
+  }
+
+  .story-text:first-letter {
+    font-size: 3.5rem;
+    font-family: 'Instrument Serif', serif;
+    float: left;
+    line-height: 0.85;
+    margin: 0.1em 0.1em 0 0;
+    color: var(--sage);
+  }
+
+  .pullquote {
+    font-family: 'Instrument Serif', serif;
+    font-size: 1.8rem;
+    color: var(--forest);
+    text-align: center;
+    margin: 3rem 0;
+    padding: 2rem 0;
+    border-top: 1px solid var(--mint);
+    border-bottom: 1px solid var(--mint);
+    font-style: italic;
+    font-weight: 400;
+  }
+
+  /* ─── VALUES ─── */
+  .values-section {
+    background: var(--sand);
+    padding: 6rem 3rem;
+  }
+
+  .values-content {
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .values-content h2 {
+    font-family: 'Instrument Serif', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    color: var(--forest);
+    margin-bottom: 3rem;
+    text-align: center;
+    font-weight: 400;
+  }
+
+  .values-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 3rem;
+  }
+
+  .value-card {
+    text-align: center;
+  }
+
+  .value-icon {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background: var(--mint);
+    margin: 0 auto 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+  }
+
+  .value-card h3 {
+    font-family: 'Instrument Serif', serif;
+    font-size: 1.5rem;
+    color: var(--forest);
+    margin-bottom: 1rem;
+    font-weight: 400;
+  }
+
+  .value-card p {
+    font-size: 1rem;
+    color: var(--earth);
+    line-height: 1.8;
+    font-weight: 300;
+  }
+
+  /* ─── MISSION ─── */
+  .mission-section {
+    padding: 6rem 3rem;
+    max-width: 1000px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .mission-section h2 {
+    font-family: 'Instrument Serif', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    color: var(--forest);
+    margin-bottom: 2rem;
+    font-weight: 400;
+  }
+
+  .mission-section p {
+    font-size: 1.15rem;
+    color: var(--earth);
+    line-height: 1.9;
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+  }
+
+  .cta-box {
+    background: var(--forest);
+    color: var(--cream);
+    padding: 3rem;
+    border-radius: 4px;
+    margin-top: 3rem;
+  }
+
+  .cta-box h3 {
+    font-family: 'Instrument Serif', serif;
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    font-weight: 400;
+  }
+
+  .cta-box p {
+    color: var(--mint);
+    margin-bottom: 2rem;
+  }
+
+  .btn {
+    padding: 0.9rem 1.8rem;
+    background: var(--clay);
+    color: var(--charcoal);
+    border: none;
+    border-radius: 2px;
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 500;
+    display: inline-block;
+    transition: all 0.3s;
+  }
+
+  .btn:hover {
+    background: var(--sand);
+    transform: translateY(-2px);
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--charcoal);
+    color: var(--sand);
+    padding: 4rem 3rem 2rem;
+  }
+
+  .footer-content {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 3rem;
+    padding-bottom: 3rem;
+    border-bottom: 1px solid rgba(232, 220, 200, 0.15);
+  }
+
+  .footer-brand h3 {
+    font-family: 'Instrument Serif', serif;
+    font-size: 1.5rem;
+    color: var(--clay);
+    margin-bottom: 1rem;
+    font-weight: 400;
+  }
+
+  .footer-brand p {
+    font-size: 0.9rem;
+    line-height: 1.7;
+    color: var(--sand);
+    font-weight: 300;
+  }
+
+  .footer-col h4 {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--clay);
+    margin-bottom: 1.2rem;
+    font-weight: 500;
+  }
+
+  .footer-col a {
+    display: block;
+    color: var(--sand);
+    text-decoration: none;
+    margin-bottom: 0.7rem;
+    font-size: 0.9rem;
+    transition: color 0.3s;
+    font-weight: 300;
+  }
+
+  .footer-col a:hover {
+    color: var(--clay);
+  }
+
+  .footer-bottom {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding-top: 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.85rem;
+    color: var(--sand);
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { gap: 1.5rem; font-size: 0.85rem; }
+    .about-hero { grid-template-columns: 1fr; gap: 3rem; padding: 3rem 1.5rem; }
+    .story-section, .values-section, .mission-section { padding: 3rem 1.5rem; }
+    .values-grid { grid-template-columns: 1fr; }
+    .footer-content { grid-template-columns: 1fr; gap: 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-content">
+    <a href="index.html" class="logo">Thrive<em>-US</em></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Shop</a></li>
+      <li><a href="blog.html">Blog</a></li>
+      <li><a href="forum.html">Community</a></li>
+      <li><a href="about.html" class="active">About</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="about-hero">
+  <div class="about-hero-image"></div>
+  <div class="about-hero-content">
+    <h1>Hi, I'm <em>Jordan</em></h1>
+    <p>I'm a holistic nutritionist, wellness writer, and the person behind Thrive-US. After years of navigating chronic fatigue and burnout, I discovered the transformative power of natural healing.</p>
+    <p>This site is my way of sharing what I've learned—helping you cut through wellness industry noise and find products and practices that genuinely work.</p>
+    <div class="author-name">Jordan Rivera</div>
+  </div>
+</section>
+
+<!-- STORY -->
+<section class="story-section">
+  <div class="story-content">
+    <h2>My Story</h2>
+    <p class="story-text">Five years ago, I was the person who powered through exhaustion with coffee, survived on convenience food, and believed "busy" was a badge of honor. Then my body said no. Chronic fatigue, digestive issues, anxiety that wouldn't quit—my system was shutting down, and no amount of willpower could fix it.</p>
+    
+    <p class="story-text">Traditional medicine gave me labels but few solutions. So I started researching holistic approaches, testing supplements, experimenting with dietary changes, and slowly—very slowly—I began to heal. I went back to school for nutrition, dove deep into functional medicine, and rebuilt my life from the ground up.</p>
+    
+    <div class="pullquote">"Wellness isn't about perfection. It's about showing up for yourself, one intentional choice at a time."</div>
+    
+    <p class="story-text">What frustrated me most during my journey was the overwhelming amount of conflicting information. Every guru had a different answer. Every brand claimed to be "the one." I wasted money on supplements that didn't work and followed advice that made me feel worse.</p>
+    
+    <p class="story-text">That's why Thrive-US exists. I test everything I recommend. I read the research. I'm transparent about affiliate partnerships. And I only share products and practices that have genuinely made a difference in my life and the lives of my clients.</p>
+    
+    <p class="story-text">This isn't about selling you the next wellness trend. It's about empowering you to make informed choices that align with your unique body and lifestyle. Because you deserve to thrive—not just survive.</p>
+  </div>
+</section>
+
+<!-- VALUES -->
+<section class="values-section">
+  <div class="values-content">
+    <h2>What I Stand For</h2>
+    <div class="values-grid">
+      
+      <div class="value-card">
+        <div class="value-icon">🌱</div>
+        <h3>Evidence-Based</h3>
+        <p>Every recommendation is backed by research, clinical experience, or personal testing. No pseudoscience, no miracle cures.</p>
+      </div>
+
+      <div class="value-card">
+        <div class="value-icon">💚</div>
+        <h3>Transparency</h3>
+        <p>Full disclosure on all affiliate relationships. You'll always know when I earn from a recommendation.</p>
+      </div>
+
+      <div class="value-card">
+        <div class="value-icon">🌍</div>
+        <h3>Sustainability</h3>
+        <p>Health extends beyond our bodies. I prioritize brands committed to environmental and ethical practices.</p>
+      </div>
+
+      <div class="value-card">
+        <div class="value-icon">✨</div>
+        <h3>Holistic</h3>
+        <p>True wellness encompasses body, mind, spirit, and environment. We explore it all without dogma.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- MISSION -->
+<section class="mission-section">
+  <h2>The Mission</h2>
+  <p>Thrive-US exists to bridge the gap between evidence-based wellness and accessible, honest recommendations. In a saturated market full of hype and misinformation, I'm here to be your trusted filter.</p>
+  <p>My goal is to help you build a sustainable wellness routine that doesn't require perfection, doesn't break the bank, and actually fits into your real life. Because wellness should enhance your life—not consume it.</p>
+  
+  <div class="cta-box">
+    <h3>Join the Journey</h3>
+    <p>Get weekly insights, product reviews, and wellness tips delivered to your inbox. No spam, no sales pitches—just honest guidance.</p>
+    <a href="#" class="btn">Subscribe to Newsletter</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-content">
+    <div class="footer-brand">
+      <h3>Thrive-US</h3>
+      <p>Your trusted guide to natural wellness. We believe in living intentionally, choosing quality over quantity, and honoring the connection between body, mind, and planet.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Shop</h4>
+      <a href="#">Supplements</a>
+      <a href="#">Nutrition</a>
+      <a href="#">Self-Care</a>
+      <a href="#">Home Wellness</a>
+    </div>
+    <div class="footer-col">
+      <h4>Community</h4>
+      <a href="blog.html">Blog</a>
+      <a href="forum.html">Forum</a>
+      <a href="about.html">About Us</a>
+      <a href="#">Contact</a>
+    </div>
+    <div class="footer-col">
+      <h4>Legal</h4>
+      <a href="#">Affiliate Disclosure</a>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Thrive-US. All rights reserved.</span>
+    <span>Designed with care 🌿</span>
+  </div>
+</footer>
+
+</body>
+</html>

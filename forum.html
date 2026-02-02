@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Community Forum | Thrive-US</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --forest: #2d4a3e;
+    --sage: #7a9b88;
+    --clay: #c8a882;
+    --cream: #faf8f5;
+    --earth: #5c4033;
+    --mint: #b8d4c8;
+    --charcoal: #2a2a2a;
+    --sand: #e8dcc8;
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'Outfit', sans-serif;
+    background: var(--cream);
+    color: var(--charcoal);
+    line-height: 1.6;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: sticky;
+    top: 0;
+    background: rgba(250, 248, 245, 0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(42, 42, 42, 0.06);
+    z-index: 100;
+    padding: 1rem 3rem;
+  }
+
+  .nav-content {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .logo {
+    font-family: 'Instrument Serif', serif;
+    font-size: 1.5rem;
+    font-weight: 400;
+    color: var(--forest);
+    text-decoration: none;
+    letter-spacing: -0.02em;
+  }
+
+  .logo em {
+    font-style: italic;
+    color: var(--sage);
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+    align-items: center;
+  }
+
+  .nav-links a {
+    color: var(--forest);
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 400;
+    transition: color 0.3s;
+    position: relative;
+  }
+
+  .nav-links a.active::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: var(--sage);
+  }
+
+  .nav-links a:hover {
+    color: var(--sage);
+  }
+
+  /* ─── HEADER ─── */
+  .page-header {
+    padding: 5rem 3rem 3rem;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 3rem;
+  }
+
+  .page-header h1 {
+    font-family: 'Instrument Serif', serif;
+    font-size: clamp(3rem, 5vw, 4rem);
+    color: var(--forest);
+    margin-bottom: 1rem;
+    font-weight: 400;
+  }
+
+  .page-header p {
+    font-size: 1.15rem;
+    color: var(--earth);
+    max-width: 600px;
+    font-weight: 300;
+  }
+
+  .new-topic-btn {
+    padding: 0.9rem 1.8rem;
+    background: var(--forest);
+    color: var(--cream);
+    border: none;
+    border-radius: 2px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-decoration: none;
+    display: inline-block;
+  }
+
+  .new-topic-btn:hover {
+    background: var(--sage);
+    transform: translateY(-2px);
+  }
+
+  /* ─── CATEGORIES ─── */
+  .categories {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .category-tag {
+    padding: 0.6rem 1.2rem;
+    background: #fff;
+    border: 1px solid rgba(42, 42, 42, 0.1);
+    border-radius: 20px;
+    font-size: 0.85rem;
+    color: var(--forest);
+    cursor: pointer;
+    transition: all 0.3s;
+    font-weight: 400;
+  }
+
+  .category-tag:hover,
+  .category-tag.active {
+    background: var(--mint);
+    border-color: var(--sage);
+  }
+
+  /* ─── FORUM CONTENT ─── */
+  .forum-content {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 3rem 3rem 6rem;
+  }
+
+  .forum-layout {
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    gap: 3rem;
+  }
+
+  /* ─── TOPICS ─── */
+  .topics-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .topic-card {
+    background: #fff;
+    padding: 1.5rem;
+    border-radius: 4px;
+    border: 1px solid rgba(42, 42, 42, 0.06);
+    transition: all 0.3s;
+    cursor: pointer;
+    text-decoration: none;
+    color: inherit;
+    display: block;
+  }
+
+  .topic-card:hover {
+    border-color: var(--sage);
+    transform: translateX(4px);
+  }
+
+  .topic-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 0.8rem;
+  }
+
+  .topic-info {
+    flex: 1;
+  }
+
+  .topic-category {
+    display: inline-block;
+    padding: 0.3rem 0.7rem;
+    background: var(--mint);
+    color: var(--forest);
+    font-size: 0.7rem;
+    border-radius: 3px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+  }
+
+  .topic-title {
+    font-size: 1.2rem;
+    font-weight: 500;
+    color: var(--forest);
+    margin-bottom: 0.5rem;
+  }
+
+  .topic-preview {
+    font-size: 0.9rem;
+    color: var(--earth);
+    line-height: 1.6;
+    font-weight: 300;
+  }
+
+  .topic-meta {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-top: 1rem;
+    font-size: 0.8rem;
+    color: var(--sage);
+  }
+
+  .meta-item {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .topic-stats {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+    color: var(--earth);
+  }
+
+  .stat-number {
+    font-weight: 600;
+    color: var(--sage);
+  }
+
+  /* ─── SIDEBAR ─── */
+  .sidebar {
+    position: sticky;
+    top: 80px;
+    align-self: start;
+  }
+
+  .sidebar-section {
+    background: #fff;
+    padding: 1.5rem;
+    border-radius: 4px;
+    border: 1px solid rgba(42, 42, 42, 0.06);
+    margin-bottom: 1.5rem;
+  }
+
+  .sidebar-section h3 {
+    font-family: 'Instrument Serif', serif;
+    font-size: 1.2rem;
+    color: var(--forest);
+    margin-bottom: 1rem;
+    font-weight: 400;
+  }
+
+  .trending-topics {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+
+  .trending-item {
+    padding-bottom: 0.8rem;
+    border-bottom: 1px solid rgba(42, 42, 42, 0.06);
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .trending-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .trending-item:hover .trending-title {
+    color: var(--sage);
+  }
+
+  .trending-title {
+    font-size: 0.9rem;
+    color: var(--forest);
+    margin-bottom: 0.3rem;
+    font-weight: 500;
+    transition: color 0.3s;
+  }
+
+  .trending-stat {
+    font-size: 0.75rem;
+    color: var(--sage);
+  }
+
+  .community-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .stat-box {
+    text-align: center;
+  }
+
+  .stat-box-number {
+    font-family: 'Instrument Serif', serif;
+    font-size: 1.8rem;
+    color: var(--forest);
+    font-weight: 600;
+  }
+
+  .stat-box-label {
+    font-size: 0.75rem;
+    color: var(--earth);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--charcoal);
+    color: var(--sand);
+    padding: 4rem 3rem 2rem;
+  }
+
+  .footer-content {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 3rem;
+    padding-bottom: 3rem;
+    border-bottom: 1px solid rgba(232, 220, 200, 0.15);
+  }
+
+  .footer-brand h3 {
+    font-family: 'Instrument Serif', serif;
+    font-size: 1.5rem;
+    color: var(--clay);
+    margin-bottom: 1rem;
+    font-weight: 400;
+  }
+
+  .footer-brand p {
+    font-size: 0.9rem;
+    line-height: 1.7;
+    color: var(--sand);
+    font-weight: 300;
+  }
+
+  .footer-col h4 {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--clay);
+    margin-bottom: 1.2rem;
+    font-weight: 500;
+  }
+
+  .footer-col a {
+    display: block;
+    color: var(--sand);
+    text-decoration: none;
+    margin-bottom: 0.7rem;
+    font-size: 0.9rem;
+    transition: color 0.3s;
+    font-weight: 300;
+  }
+
+  .footer-col a:hover {
+    color: var(--clay);
+  }
+
+  .footer-bottom {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding-top: 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.85rem;
+    color: var(--sand);
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 968px) {
+    .forum-layout {
+      grid-template-columns: 1fr;
+    }
+    .sidebar {
+      position: static;
+    }
+  }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { gap: 1.5rem; font-size: 0.85rem; }
+    .page-header { padding: 3rem 1.5rem 2rem; }
+    .header-top { flex-direction: column; gap: 1.5rem; }
+    .forum-content { padding: 2rem 1.5rem 4rem; }
+    .footer-content { grid-template-columns: 1fr; gap: 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-content">
+    <a href="index.html" class="logo">Thrive<em>-US</em></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Shop</a></li>
+      <li><a href="blog.html">Blog</a></li>
+      <li><a href="forum.html" class="active">Community</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HEADER -->
+<section class="page-header">
+  <div class="header-top">
+    <div>
+      <h1>Community Forum</h1>
+      <p>Connect with fellow wellness seekers, share experiences, and learn from each other's journeys.</p>
+    </div>
+    <button class="new-topic-btn">Start a Discussion</button>
+  </div>
+  <div class="categories">
+    <span class="category-tag active">All Topics</span>
+    <span class="category-tag">Nutrition</span>
+    <span class="category-tag">Fitness</span>
+    <span class="category-tag">Mental Health</span>
+    <span class="category-tag">Supplements</span>
+    <span class="category-tag">Recipes</span>
+    <span class="category-tag">Product Reviews</span>
+  </div>
+</section>
+
+<!-- FORUM CONTENT -->
+<section class="forum-content">
+  <div class="forum-layout">
+    
+    <!-- TOPICS LIST -->
+    <div class="topics-list">
+      
+      <a href="#" class="topic-card">
+        <div class="topic-header">
+          <div class="topic-info">
+            <span class="topic-category">Nutrition</span>
+            <h3 class="topic-title">Best magnesium supplements for better sleep?</h3>
+            <p class="topic-preview">I've been struggling with sleep quality and heard magnesium can help. What forms work best? Looking for recommendations that don't cause digestive issues...</p>
+          </div>
+          <div class="topic-stats">
+            <span><span class="stat-number">24</span> replies</span>
+            <span><span class="stat-number">156</span> views</span>
+          </div>
+        </div>
+        <div class="topic-meta">
+          <span class="meta-item">👤 Sarah M.</span>
+          <span class="meta-item">🕒 2 hours ago</span>
+          <span class="meta-item">💬 Last reply by Alex K.</span>
+        </div>
+      </a>
+
+      <a href="#" class="topic-card">
+        <div class="topic-header">
+          <div class="topic-info">
+            <span class="topic-category">Mental Health</span>
+            <h3 class="topic-title">My experience with adaptogens for anxiety</h3>
+            <p class="topic-preview">After 6 months of trying different adaptogens, here's what actually worked for my anxiety. Ashwagandha was a game-changer, but timing mattered...</p>
+          </div>
+          <div class="topic-stats">
+            <span><span class="stat-number">42</span> replies</span>
+            <span><span class="stat-number">298</span> views</span>
+          </div>
+        </div>
+        <div class="topic-meta">
+          <span class="meta-item">👤 Michael R.</span>
+          <span class="meta-item">🕒 5 hours ago</span>
+          <span class="meta-item">💬 Last reply by Jennifer L.</span>
+        </div>
+      </a>
+
+      <a href="#" class="topic-card">
+        <div class="topic-header">
+          <div class="topic-info">
+            <span class="topic-category">Recipes</span>
+            <h3 class="topic-title">Anti-inflammatory smoothie recipes thread</h3>
+            <p class="topic-preview">Let's compile our favorite anti-inflammatory smoothie recipes! I'll start with my turmeric-ginger blend that's been a morning staple...</p>
+          </div>
+          <div class="topic-stats">
+            <span><span class="stat-number">67</span> replies</span>
+            <span><span class="stat-number">412</span> views</span>
+          </div>
+        </div>
+        <div class="topic-meta">
+          <span class="meta-item">👤 Emma T.</span>
+          <span class="meta-item">🕒 1 day ago</span>
+          <span class="meta-item">💬 Last reply by David P.</span>
+        </div>
+      </a>
+
+      <a href="#" class="topic-card">
+        <div class="topic-header">
+          <div class="topic-info">
+            <span class="topic-category">Fitness</span>
+            <h3 class="topic-title">Gentle exercise after burnout - what helped you?</h3>
+            <p class="topic-preview">Recovering from workout burnout and looking to rebuild a healthier relationship with movement. What low-impact activities helped you reconnect...</p>
+          </div>
+          <div class="topic-stats">
+            <span><span class="stat-number">18</span> replies</span>
+            <span><span class="stat-number">134</span> views</span>
+          </div>
+        </div>
+        <div class="topic-meta">
+          <span class="meta-item">👤 Lisa K.</span>
+          <span class="meta-item">🕒 1 day ago</span>
+          <span class="meta-item">💬 Last reply by Tom W.</span>
+        </div>
+      </a>
+
+      <a href="#" class="topic-card">
+        <div class="topic-header">
+          <div class="topic-info">
+            <span class="topic-category">Product Reviews</span>
+            <h3 class="topic-title">Honest review: Organic collagen peptides comparison</h3>
+            <p class="topic-preview">Tested 5 different organic collagen brands over 3 months. Here are my findings on taste, mixability, and actual results...</p>
+          </div>
+          <div class="topic-stats">
+            <span><span class="stat-number">31</span> replies</span>
+            <span><span class="stat-number">245</span> views</span>
+          </div>
+        </div>
+        <div class="topic-meta">
+          <span class="meta-item">👤 Rachel B.</span>
+          <span class="meta-item">🕒 2 days ago</span>
+          <span class="meta-item">💬 Last reply by Sophia M.</span>
+        </div>
+      </a>
+
+      <a href="#" class="topic-card">
+        <div class="topic-header">
+          <div class="topic-info">
+            <span class="topic-category">Supplements</span>
+            <h3 class="topic-title">Vitamin D dosage - how much is too much?</h3>
+            <p class="topic-preview">Got my blood work back and my doctor recommended 5000 IU daily. This seems high? What doses are you taking and have you noticed benefits...</p>
+          </div>
+          <div class="topic-stats">
+            <span><span class="stat-number">29</span> replies</span>
+            <span><span class="stat-number">187</span> views</span>
+          </div>
+        </div>
+        <div class="topic-meta">
+          <span class="meta-item">👤 James H.</span>
+          <span class="meta-item">🕒 3 days ago</span>
+          <span class="meta-item">💬 Last reply by Dr. Maria S.</span>
+        </div>
+      </a>
+
+    </div>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      
+      <div class="sidebar-section">
+        <h3>Trending Discussions</h3>
+        <div class="trending-topics">
+          <a href="#" class="trending-item">
+            <div class="trending-title">Gut health reset: 30-day challenge results</div>
+            <div class="trending-stat">🔥 82 replies</div>
+          </a>
+          <a href="#" class="trending-item">
+            <div class="trending-title">Anyone else ditching caffeine?</div>
+            <div class="trending-stat">🔥 64 replies</div>
+          </a>
+          <a href="#" class="trending-item">
+            <div class="trending-title">Morning meditation routines</div>
+            <div class="trending-stat">🔥 51 replies</div>
+          </a>
+          <a href="#" class="trending-item">
+            <div class="trending-title">Budget-friendly organic eating tips</div>
+            <div class="trending-stat">🔥 48 replies</div>
+          </a>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <h3>Community Stats</h3>
+        <div class="community-stats">
+          <div class="stat-box">
+            <div class="stat-box-number">1,247</div>
+            <div class="stat-box-label">Members</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-box-number">3,892</div>
+            <div class="stat-box-label">Topics</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-box-number">18K</div>
+            <div class="stat-box-label">Posts</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-box-number">42</div>
+            <div class="stat-box-label">Online Now</div>
+          </div>
+        </div>
+      </div>
+
+    </aside>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-content">
+    <div class="footer-brand">
+      <h3>Thrive-US</h3>
+      <p>Your trusted guide to natural wellness. We believe in living intentionally, choosing quality over quantity, and honoring the connection between body, mind, and planet.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Shop</h4>
+      <a href="#">Supplements</a>
+      <a href="#">Nutrition</a>
+      <a href="#">Self-Care</a>
+      <a href="#">Home Wellness</a>
+    </div>
+    <div class="footer-col">
+      <h4>Community</h4>
+      <a href="blog.html">Blog</a>
+      <a href="forum.html">Forum</a>
+      <a href="about.html">About Us</a>
+      <a href="#">Contact</a>
+    </div>
+    <div class="footer-col">
+      <h4>Legal</h4>
+      <a href="#">Affiliate Disclosure</a>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Thrive-US. All rights reserved.</span>
+    <span>Designed with care 🌿</span>
+  </div>
+</footer>
+
+</body>
+</html>

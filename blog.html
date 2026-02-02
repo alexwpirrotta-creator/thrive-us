@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Blog | Thrive-US</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --forest: #2d4a3e;
+    --sage: #7a9b88;
+    --clay: #c8a882;
+    --cream: #faf8f5;
+    --earth: #5c4033;
+    --mint: #b8d4c8;
+    --charcoal: #2a2a2a;
+    --sand: #e8dcc8;
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'Outfit', sans-serif;
+    background: var(--cream);
+    color: var(--charcoal);
+    line-height: 1.6;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: sticky;
+    top: 0;
+    background: rgba(250, 248, 245, 0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(42, 42, 42, 0.06);
+    z-index: 100;
+    padding: 1rem 3rem;
+  }
+
+  .nav-content {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .logo {
+    font-family: 'Instrument Serif', serif;
+    font-size: 1.5rem;
+    font-weight: 400;
+    color: var(--forest);
+    text-decoration: none;
+    letter-spacing: -0.02em;
+  }
+
+  .logo em {
+    font-style: italic;
+    color: var(--sage);
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+    align-items: center;
+  }
+
+  .nav-links a {
+    color: var(--forest);
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 400;
+    transition: color 0.3s;
+    position: relative;
+  }
+
+  .nav-links a.active::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: var(--sage);
+  }
+
+  .nav-links a:hover {
+    color: var(--sage);
+  }
+
+  /* ─── HEADER ─── */
+  .page-header {
+    padding: 5rem 3rem 3rem;
+    max-width: 1400px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .page-header h1 {
+    font-family: 'Instrument Serif', serif;
+    font-size: clamp(3rem, 5vw, 4rem);
+    color: var(--forest);
+    margin-bottom: 1rem;
+    font-weight: 400;
+  }
+
+  .page-header p {
+    font-size: 1.15rem;
+    color: var(--earth);
+    max-width: 600px;
+    margin: 0 auto;
+    font-weight: 300;
+  }
+
+  /* ─── BLOG GRID ─── */
+  .blog-content {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 3rem 3rem 6rem;
+  }
+
+  .featured-post {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 3rem;
+    margin-bottom: 5rem;
+    padding-bottom: 4rem;
+    border-bottom: 1px solid rgba(42, 42, 42, 0.08);
+  }
+
+  .featured-image {
+    width: 100%;
+    aspect-ratio: 16/10;
+    border-radius: 4px;
+    background: linear-gradient(135deg, var(--mint) 0%, var(--sage) 100%);
+    overflow: hidden;
+  }
+
+  .featured-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .post-meta {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    font-size: 0.85rem;
+    color: var(--sage);
+  }
+
+  .post-category {
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-weight: 500;
+  }
+
+  .post-date {
+    font-weight: 300;
+  }
+
+  .featured-content h2 {
+    font-family: 'Instrument Serif', serif;
+    font-size: clamp(2rem, 3vw, 2.8rem);
+    color: var(--forest);
+    margin-bottom: 1rem;
+    font-weight: 400;
+    line-height: 1.2;
+  }
+
+  .featured-content p {
+    font-size: 1.05rem;
+    color: var(--earth);
+    margin-bottom: 1.5rem;
+    line-height: 1.8;
+    font-weight: 300;
+  }
+
+  .read-more {
+    color: var(--sage);
+    text-decoration: none;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: color 0.3s;
+  }
+
+  .read-more:hover {
+    color: var(--forest);
+  }
+
+  /* ─── POST GRID ─── */
+  .posts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 2.5rem;
+  }
+
+  .post-card {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+    transition: transform 0.3s;
+  }
+
+  .post-card:hover {
+    transform: translateY(-4px);
+  }
+
+  .post-image {
+    width: 100%;
+    aspect-ratio: 4/3;
+    border-radius: 4px;
+    margin-bottom: 1.2rem;
+    overflow: hidden;
+  }
+
+  .post-card h3 {
+    font-family: 'Instrument Serif', serif;
+    font-size: 1.5rem;
+    color: var(--forest);
+    margin-bottom: 0.7rem;
+    font-weight: 400;
+    line-height: 1.3;
+  }
+
+  .post-card p {
+    font-size: 0.95rem;
+    color: var(--earth);
+    line-height: 1.7;
+    margin-bottom: 1rem;
+    font-weight: 300;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--charcoal);
+    color: var(--sand);
+    padding: 4rem 3rem 2rem;
+  }
+
+  .footer-content {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 3rem;
+    padding-bottom: 3rem;
+    border-bottom: 1px solid rgba(232, 220, 200, 0.15);
+  }
+
+  .footer-brand h3 {
+    font-family: 'Instrument Serif', serif;
+    font-size: 1.5rem;
+    color: var(--clay);
+    margin-bottom: 1rem;
+    font-weight: 400;
+  }
+
+  .footer-brand p {
+    font-size: 0.9rem;
+    line-height: 1.7;
+    color: var(--sand);
+    font-weight: 300;
+  }
+
+  .footer-col h4 {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--clay);
+    margin-bottom: 1.2rem;
+    font-weight: 500;
+  }
+
+  .footer-col a {
+    display: block;
+    color: var(--sand);
+    text-decoration: none;
+    margin-bottom: 0.7rem;
+    font-size: 0.9rem;
+    transition: color 0.3s;
+    font-weight: 300;
+  }
+
+  .footer-col a:hover {
+    color: var(--clay);
+  }
+
+  .footer-bottom {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding-top: 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.85rem;
+    color: var(--sand);
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { gap: 1.5rem; font-size: 0.85rem; }
+    .page-header { padding: 3rem 1.5rem 2rem; }
+    .blog-content { padding: 2rem 1.5rem 4rem; }
+    .featured-post { grid-template-columns: 1fr; gap: 2rem; }
+    .posts-grid { grid-template-columns: 1fr; }
+    .footer-content { grid-template-columns: 1fr; gap: 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-content">
+    <a href="index.html" class="logo">Thrive<em>-US</em></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Shop</a></li>
+      <li><a href="blog.html" class="active">Blog</a></li>
+      <li><a href="forum.html">Community</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HEADER -->
+<section class="page-header">
+  <h1>The Wellness Journal</h1>
+  <p>Insights on holistic health, sustainable living, and finding balance in a modern world.</p>
+</section>
+
+<!-- BLOG CONTENT -->
+<section class="blog-content">
+  
+  <!-- FEATURED POST -->
+  <article class="featured-post">
+    <div class="featured-image" style="background: linear-gradient(135deg, #7a9b88 0%, #2d4a3e 100%);"></div>
+    <div class="featured-content">
+      <div class="post-meta">
+        <span class="post-category">Nutrition</span>
+        <span>•</span>
+        <span class="post-date">February 1, 2026</span>
+      </div>
+      <h2>The Truth About Adaptogens: Separating Science from Marketing</h2>
+      <p>After years of testing adaptogenic herbs, I'm sharing what actually works and what's just clever branding. Let's dig into the research behind ashwagandha, rhodiola, and more.</p>
+      <a href="#" class="read-more">Read Full Article →</a>
+    </div>
+  </article>
+
+  <!-- POSTS GRID -->
+  <div class="posts-grid">
+    
+    <article class="post-card">
+      <div class="post-image" style="background: linear-gradient(135deg, #b8d4c8 0%, #c8a882 100%);"></div>
+      <div class="post-meta">
+        <span class="post-category">Wellness</span>
+        <span>•</span>
+        <span class="post-date">January 28, 2026</span>
+      </div>
+      <h3>Morning Rituals That Actually Make a Difference</h3>
+      <p>Forget the 5AM hustle culture. Here's what science says about building sustainable morning habits that support long-term wellbeing.</p>
+      <a href="#" class="read-more">Read More →</a>
+    </article>
+
+    <article class="post-card">
+      <div class="post-image" style="background: linear-gradient(135deg, #e8dcc8 0%, #7a9b88 100%);"></div>
+      <div class="post-meta">
+        <span class="post-category">Sustainability</span>
+        <span>•</span>
+        <span class="post-date">January 24, 2026</span>
+      </div>
+      <h3>Zero-Waste Kitchen Essentials (That Don't Cost a Fortune)</h3>
+      <p>My tried-and-tested swaps for reducing plastic in the kitchen without breaking the bank or sacrificing convenience.</p>
+      <a href="#" class="read-more">Read More →</a>
+    </article>
+
+    <article class="post-card">
+      <div class="post-image" style="background: linear-gradient(135deg, #c8a882 0%, #5c4033 100%);"></div>
+      <div class="post-meta">
+        <span class="post-category">Mental Health</span>
+        <span>•</span>
+        <span class="post-date">January 20, 2026</span>
+      </div>
+      <h3>Why I Stopped Tracking Everything (And Started Feeling Better)</h3>
+      <p>The unexpected benefits of ditching wellness apps and learning to listen to my body's natural signals again.</p>
+      <a href="#" class="read-more">Read More →</a>
+    </article>
+
+    <article class="post-card">
+      <div class="post-image" style="background: linear-gradient(135deg, #7a9b88 0%, #b8d4c8 100%);"></div>
+      <div class="post-meta">
+        <span class="post-category">Nutrition</span>
+        <span>•</span>
+        <span class="post-date">January 15, 2026</span>
+      </div>
+      <h3>Gut Health 101: A Beginner's Guide to Your Microbiome</h3>
+      <p>Everything you need to know about supporting digestive health through diet, lifestyle, and quality supplements.</p>
+      <a href="#" class="read-more">Read More →</a>
+    </article>
+
+    <article class="post-card">
+      <div class="post-image" style="background: linear-gradient(135deg, #b8d4c8 0%, #2d4a3e 100%);"></div>
+      <div class="post-meta">
+        <span class="post-category">Self-Care</span>
+        <span>•</span>
+        <span class="post-date">January 10, 2026</span>
+      </div>
+      <h3>The 20-Minute Evening Wind-Down Routine</h3>
+      <p>Simple, science-backed steps to improve sleep quality and wake up actually feeling rested.</p>
+      <a href="#" class="read-more">Read More →</a>
+    </article>
+
+    <article class="post-card">
+      <div class="post-image" style="background: linear-gradient(135deg, #e8dcc8 0%, #c8a882 100%);"></div>
+      <div class="post-meta">
+        <span class="post-category">Wellness</span>
+        <span>•</span>
+        <span class="post-date">January 5, 2026</span>
+      </div>
+      <h3>How I Healed My Relationship with Exercise</h3>
+      <p>Moving from punishment to celebration: finding joy in movement without the toxic fitness culture baggage.</p>
+      <a href="#" class="read-more">Read More →</a>
+    </article>
+
+  </div>
+
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-content">
+    <div class="footer-brand">
+      <h3>Thrive-US</h3>
+      <p>Your trusted guide to natural wellness. We believe in living intentionally, choosing quality over quantity, and honoring the connection between body, mind, and planet.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Shop</h4>
+      <a href="#">Supplements</a>
+      <a href="#">Nutrition</a>
+      <a href="#">Self-Care</a>
+      <a href="#">Home Wellness</a>
+    </div>
+    <div class="footer-col">
+      <h4>Community</h4>
+      <a href="blog.html">Blog</a>
+      <a href="forum.html">Forum</a>
+      <a href="about.html">About Us</a>
+      <a href="#">Contact</a>
+    </div>
+    <div class="footer-col">
+      <h4>Legal</h4>
+      <a href="#">Affiliate Disclosure</a>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Thrive-US. All rights reserved.</span>
+    <span>Designed with care 🌿</span>
+  </div>
+</footer>
+
+</body>
+</html>
